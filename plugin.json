@@ -1,7 +1,7 @@
 {
   "name": "RomM Sync",
   "author": "teejstroyer",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Bi-directional save syncing and ROM browser/downloader for your RomM server.",
   "allowed_hosts": [
     "*"

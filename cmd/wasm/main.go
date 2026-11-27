@@ -69,6 +69,7 @@ func start() int32 {
 		sendOutput(extismproto.PluginMessage{
 			Text: &extismproto.TextMessage{
 				Name:        "romm_url",
+				Query:       "Enter your RomM server URL (e.g. https://romm.example.com):",
 				Prompt:      "Enter your RomM server URL (e.g. https://romm.example.com):",
 				Placeholder: "https://romm.example.com",
 			},
@@ -81,6 +82,7 @@ func start() int32 {
 		sendOutput(extismproto.PluginMessage{
 			Text: &extismproto.TextMessage{
 				Name:        "api_token",
+				Query:       "Enter your RomM API Token:",
 				Prompt:      "Enter your RomM API Token:",
 				Placeholder: "rmm_...",
 			},
@@ -92,7 +94,15 @@ func start() int32 {
 	sendOutput(extismproto.PluginMessage{
 		Choice: &extismproto.ChoiceMessage{
 			Name:   "main_menu",
+			Query:  "Select RomM Action:",
 			Prompt: "Select RomM Action:",
+			Choices: []string{
+				"1. Sync Saves (Bidirectional)",
+				"2. Download ROMs from RomM",
+				"3. Rename ROM & Save to Match Remote",
+				"4. Reset Server Configuration",
+				"5. Exit",
+			},
 			Options: []string{
 				"1. Sync Saves (Bidirectional)",
 				"2. Download ROMs from RomM",
@@ -149,6 +159,7 @@ func handle_response() int32 {
 			sendOutput(extismproto.PluginMessage{
 				Text: &extismproto.TextMessage{
 					Name:        "rename_prompt",
+					Query:       "Format: <core>,<local_rom_name>,<remote_rom_name> (e.g. spiritualized.GBA,poke_red.gba,Pokemon Red.gba):",
 					Prompt:      "Format: <core>,<local_rom_name>,<remote_rom_name> (e.g. spiritualized.GBA,poke_red.gba,Pokemon Red.gba):",
 					Placeholder: "spiritualized.GBA,local.gba,remote.gba",
 				},
@@ -317,7 +328,9 @@ func promptPlatformSelection() {
 	sendOutput(extismproto.PluginMessage{
 		Choice: &extismproto.ChoiceMessage{
 			Name:    "download_platform",
+			Query:   "Choose platform to download games from:",
 			Prompt:  "Choose platform to download games from:",
+			Choices: platforms,
 			Options: platforms,
 		},
 	})
