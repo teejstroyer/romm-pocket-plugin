@@ -62,5 +62,4 @@ Or using TinyGo directly:
    tinygo build -o plugin.wasm -target wasip1 -buildmode=c-shared ./cmd/wasm/main.go
    ```
 3. Place `plugin.json` and `plugin.wasm` into your Pocket Sync / pupdate plugins directory or publish as a GitHub Release.
-# room-pocket-plugin
-# room-pocket-plugin
+
