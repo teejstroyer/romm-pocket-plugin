@@ -1,0 +1,26 @@
+[tools]
+go = "1.27"
+tinygo = "latest"
+"aqua:WebAssembly/binaryen" = "latest"
+
+[env]
+GO111MODULE = "on"
+
+[tasks.build-cli]
+alias = ["build:cli", "cli"]
+description = "Build standalone RomM Pocket Sync CLI binary"
+run = "go build -o bin/romm-pocket-cli ./cmd/cli"
+
+[tasks.build-wasm]
+alias = ["build:wasm", "wasm"]
+description = "Compile WebAssembly plugin for Pocket Sync / pupdate via TinyGo"
+run = "tinygo build -o plugin.wasm -target wasip1 -buildmode=c-shared ./cmd/wasm/main.go"
+
+[tasks.run-cli]
+description = "Run standalone RomM Pocket Sync CLI"
+depends = ["build-cli"]
+run = "./bin/romm-pocket-cli"
+
+[tasks.clean]
+description = "Remove build artifacts"
+run = "rm -rf bin plugin.wasm"
